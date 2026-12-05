@@ -3,15 +3,10 @@ export function About() {
     <section className="editorial-section page-shell about-section" id="about">
       <div className="about-grid">
         <div className="about-heading" data-reveal="left">
-          <p className="section-kicker">03 / The person behind the build</p>
+          <p className="section-kicker">About</p>
           <h2>
-            Curious by nature.
-            <br />
-            Hands-on by choice.
+            From checking records to building a CRM.
           </h2>
-          <p className="about-signature">
-            From idea <span>→</span> interface <span>→</span> deployment.
-          </p>
         </div>
 
         <figure
@@ -31,36 +26,16 @@ export function About() {
         </figure>
 
         <div className="about-copy" data-reveal="right">
-          <span className="about-index">Sean John Camara / Philippines</span>
-          <p className="about-lead">I like understanding the whole product.</p>
           <p>
-            I’m a Computer Science student building for the web and Android. My
-            projects take me from interface design to REST APIs, authentication,
-            local storage, testing, and deployment.
+            At Primehomes, I checked unit records and resolved conflicts in
+            availability. I built Reserve Desk around that work so I could
+            look up units, track follow-ups, and check imported leads in one place.
           </p>
-
-          <blockquote>
-            A clear interface matters. So do the permissions, data, and error
-            states behind it.
-          </blockquote>
-
-          <dl className="profile-facts">
-            <div>
-              <dt>Education</dt>
-              <dd>
-                STI College Fairview · BS Computer Science · Expected
-                Graduation: 2027
-              </dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>Full-stack web applications and native Android tools</dd>
-            </div>
-            <div>
-              <dt>Based in</dt>
-              <dd>Philippines</dd>
-            </div>
-          </dl>
+          <p>
+            At Concentrix, I checked Seller Central records and documented how
+            cases were resolved. In my web and Android projects, I carry that
+            attention to records into validation, testing, and error handling.
+          </p>
         </div>
       </div>
     </section>

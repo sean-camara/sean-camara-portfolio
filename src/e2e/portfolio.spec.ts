@@ -25,7 +25,7 @@ test("identity, work order, resume, and verified contact links", async ({
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Full-Stack Developer",
+      name: "I build and test tools that keep data accurate.",
       exact: true,
     }),
   ).toBeVisible();
@@ -38,30 +38,31 @@ test("identity, work order, resume, and verified contact links", async ({
   );
   await expect(page.locator(".project-chapter h3")).toHaveText([
     "The Reserve & Reserve Desk",
-    "Aghimuan Creatives",
     "Yhan’s Catering Services",
+    "ShelfLife",
   ]);
   const indexLinks = page.locator(".index-row").getByRole("link");
-  const indexTitles = ["RMV Stainless Steel Fabrication", "Viora", "AcademiaZen", "FlowMoney", "ShelfLife", "ApplyPH"];
+  const indexTitles = ["Aghimuan Creatives", "RMV Stainless Steel Fabrication", "Viora", "AcademiaZen", "FlowMoney", "ApplyPH"];
   await expect(indexLinks).toHaveCount(indexTitles.length);
   for (const [index, title] of indexTitles.entries())
     await expect(indexLinks.nth(index)).toHaveAccessibleName(title);
+  await expect(page.locator("#project-reserve .project-evidence")).toContainText(
+    "one lead and one notification",
+  );
+  await expect(page.locator("#skills h3")).toHaveText(["Data & CRM", "Testing", "Development"]);
+  expect(await page.locator("#experience").evaluate((section) =>
+    Boolean(section.compareDocumentPosition(document.querySelector("#skills")!) & Node.DOCUMENT_POSITION_FOLLOWING),
+  )).toBe(true);
   const portrait = page.locator(".hero-portrait-frame img");
   await expect(portrait).toHaveAttribute("src", "/assets/sean-profile.webp");
   await expect(portrait).toBeVisible();
   const covers = page.locator(
-    ".project-chapter .project-media img, .index-row .project-media img",
+    ".project-chapter .project-media img",
   );
   const originalCovers = [
-    "/assets/reserve-desk/public-showcase.webp",
-    "/assets/aghimuan-creatives-showcase.webp",
+    "/assets/reserve-desk/admin-leads.png",
     "/assets/optimized/yhans-catering-showcase.webp",
-    "/assets/rmv-showcase.webp",
-    "/assets/viora/cover.webp",
-    "/assets/academiazen-showcase.webp",
-    "/assets/flowmoney-showcase.webp",
     "/assets/shelflife-showcase.webp",
-    "/assets/applyph-showcase.webp",
   ];
   await expect(covers).toHaveCount(originalCovers.length);
   for (const [index, source] of originalCovers.entries())
@@ -91,8 +92,18 @@ test("identity, work order, resume, and verified contact links", async ({
   }
   await expect(page.locator('a[href="#"]')).toHaveCount(0);
   await expect(
-    page.locator('a[href="mailto:camara.sean13@gmail.com"]').first(),
-  ).toBeVisible();
+    page.getByRole("link", { name: "Email Sean", exact: true }),
+  ).toHaveAttribute("href", "mailto:camara.sean13@gmail.com");
+  await expect(page.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/sean-john-camara-ab78a3321/",
+  );
+  const experience = page.getByRole("navigation", { name: "Primary navigation" })
+    .getByRole("link", { name: "Experience" });
+  await experience.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#experience$/);
+  await expect(page.locator("#experience")).toBeFocused();
 });
 test("mobile menu fits short screens, closes on Escape, and handles anchor navigation", async ({
   page,
@@ -104,6 +115,7 @@ test("mobile menu fits short screens, closes on Escape, and handles anchor navig
   await expect(panel).toBeVisible();
   await expect(panel.getByRole("link")).toHaveText([
     "Work",
+    "Experience",
     "Capabilities",
     "About",
     "Contact",
@@ -123,18 +135,16 @@ test("mobile menu fits short screens, closes on Escape, and handles anchor navig
   expect(
     await panel.evaluate((element) => element.scrollHeight <= element.clientHeight),
   ).toBe(true);
-  await panel.getByRole("link", { name: "Contact" }).click();
-  await expect(page).toHaveURL(/#contact$/);
+  await panel.getByRole("link", { name: "Experience" }).click();
+  await expect(page).toHaveURL(/#experience$/);
   await expect(panel).toBeHidden();
-  await expect(page.locator("#contact")).toBeFocused();
+  await expect(page.locator("#experience")).toBeFocused();
 });
 test("case-study navigation, direct URLs, back, and page metadata", async ({
   page,
 }) => {
   await page
-    .getByRole("link", {
-      name: "Read case study: The Reserve & Reserve Desk",
-    })
+    .getByRole("link", { name: "View Reserve Desk", exact: true })
     .click();
   await expect(page).toHaveURL(/\/work\/reserve\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -143,6 +153,8 @@ test("case-study navigation, direct URLs, back, and page metadata", async ({
   await expect(page).toHaveTitle(
     "The Reserve & Reserve Desk | Sean John Camara",
   );
+  await expect(page.locator(".case-evidence")).toContainText("one lead and one notification");
+  await expect(page.locator(".case-cover img")).toHaveAttribute("src", "/assets/reserve-desk/admin-leads.png");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://seanjohncamara.vercel.app/work/reserve/",
@@ -222,10 +234,18 @@ for (const viewport of [
         await expect(page.getByText("Quezon City, Philippines", { exact: true }).first()).toBeVisible();
         await expect(page.locator(".hero-statement")).toBeInViewport({ ratio: 1 });
         await expect(
-          page.getByRole("link", { name: "View selected work" }),
+          page.getByRole("link", { name: "View Reserve Desk", exact: true }),
         ).toBeInViewport({ ratio: 1 });
       }
-      for (const route of ["/", "/work/rmv/"]) {
+      if (viewport.width <= 390) {
+        const copy = await page.locator(".hero-copy").boundingBox();
+        const portrait = await page.locator(".hero-portrait-frame").boundingBox();
+        expect(copy!.y + copy!.height).toBeLessThanOrEqual(portrait!.y);
+        for (const link of await page.locator(".hero-actions a").all()) {
+          expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        }
+      }
+      for (const route of ["/", "/work/reserve/", "/work/rmv/"]) {
         await page.goto(route);
         await expect
           .poll(() =>
@@ -269,16 +289,16 @@ test("all pages prerender useful content without JavaScript", async ({
   await context.close();
 });
 test("media failure shows an honest fallback", async ({ page }) => {
-  await page.route("**/assets/aghimuan-creatives-showcase.webp", (route) =>
+  await page.route("**/assets/reserve-desk/admin-leads.png", (route) =>
     route.abort(),
   );
   await page.reload();
-  await page.locator("#project-aghimuan").scrollIntoViewIfNeeded();
-  await expect(page.locator("#project-aghimuan .media-unavailable")).toContainText(
+  await page.locator("#project-reserve").scrollIntoViewIfNeeded();
+  await expect(page.locator("#project-reserve .media-unavailable")).toContainText(
     "Image unavailable",
   );
   await expect(
-    page.getByRole("link", { name: "View selected work" }),
+    page.getByRole("link", { name: "View Reserve Desk", exact: true }),
   ).toBeVisible();
 });
 test("@a11y homepage, menu, and all case studies have no WCAG A/AA violations", async ({

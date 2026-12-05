@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowDownToLine, ArrowUpRight } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
 
 export function Hero() {
   return (
@@ -9,29 +9,18 @@ export function Hero() {
       </div>
       <div className="hero-grid">
         <div className="hero-copy">
-          <h1 aria-label="Full-Stack Developer">
-            <span className="hero-title-line" aria-hidden="true">
-              <span className="hero-title-inner">Full-Stack</span>
-            </span>
-            <span
-              className="hero-title-line hero-title-accent"
-              aria-hidden="true"
-            >
-              <span className="hero-title-inner">Developer.</span>
-            </span>
+          <h1>
+            I build and test tools that keep <em>data accurate.</em>
           </h1>
           <p className="hero-statement">
-            Available immediately for fully remote, non-voice roles in data
-            operations and CRM, software QA, and junior web development.
+            I build web and Android apps. Available immediately for fully remote,
+            non-voice roles in data operations, CRM, QA, or junior development.
           </p>
           <div className="hero-actions">
-            <a className="button-primary" href="#projects">
-              View selected work <ArrowDown size={16} aria-hidden="true" />
+            <a className="button-primary" href="/work/reserve/">
+              View Reserve Desk <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <div className="hero-secondary-actions">
-              <a href="#contact">
-                Get in touch <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
               <a href="/Sean_John_Camara_Resume.pdf" download>
                 Developer résumé <ArrowDownToLine size={16} aria-hidden="true" />
               </a>

@@ -2,6 +2,7 @@ import { Menu, X } from "lucide-react";
 
 const navigation = [
   { label: "Work", anchor: "projects" },
+  { label: "Experience", anchor: "experience" },
   { label: "Capabilities", anchor: "skills" },
   { label: "About", anchor: "about" },
   { label: "Contact", anchor: "contact" },
@@ -40,7 +41,11 @@ export function Header({ isHome }: { isHome: boolean }) {
         </a>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map((item) => (
-            <a key={item.anchor} href={href(item.anchor)}>
+            <a
+              key={item.anchor}
+              href={href(item.anchor)}
+              onClick={(event) => goToSection(event.currentTarget, item.anchor)}
+            >
               {item.label}
             </a>
           ))}

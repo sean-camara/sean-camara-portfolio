@@ -6,12 +6,7 @@ export function ProfessionalExperience() {
     >
       <div className="section-heading" data-reveal="split">
         <div>
-          <p className="section-kicker">04 / Background</p>
-          <h2>
-            Experience that
-            <br />
-            shapes the work.
-          </h2>
+          <h2>Experience</h2>
         </div>
         <p className="section-intro">
           Experience in real estate sales, CRM development, and customer

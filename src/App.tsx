@@ -20,6 +20,12 @@ const contactLinks = [
     icon: Mail,
   },
   {
+    label: "LinkedIn",
+    value: "Sean John Camara",
+    href: "https://www.linkedin.com/in/sean-john-camara-ab78a3321/",
+    icon: Network,
+  },
+  {
     label: "Main GitHub",
     value: "github.com/sean-camara",
     href: "https://github.com/sean-camara",
@@ -30,12 +36,6 @@ const contactLinks = [
     value: "github.com/potatsukki",
     href: "https://github.com/potatsukki",
     icon: Code2,
-  },
-  {
-    label: "LinkedIn",
-    value: "Sean John Camara",
-    href: "https://www.linkedin.com/in/sean-john-camara-ab78a3321/",
-    icon: Network,
   },
 ];
 
@@ -56,10 +56,10 @@ export function App({ path = "/" }: { path?: string }) {
             <>
               <Hero />
               <ProjectShowcase projects={projects} />
+              <ProfessionalExperience />
               <SkillsMatrix groups={skillGroups} />
               <About />
               <div className="background-chapter">
-                <ProfessionalExperience />
                 <ExperienceEducation />
                 <Certifications />
               </div>

@@ -19,7 +19,9 @@ export type Project = {
   links: ProjectLink[];
   unavailableDemo?: string;
   imageUrl: string;
+  imageAlt?: string;
   imageCaption?: string;
+  evidence?: string;
   visual: ProjectKind;
   gallery?: { src: string; alt: string; caption: string; heading?: string }[];
   caseStudy: {
@@ -37,9 +39,8 @@ export type Project = {
 
 export type SkillGroup = {
   label: string;
-  icon: "frontend" | "backend" | "android" | "ai" | "engineering" | "tools";
   skills: string[];
-  accent?: boolean;
+  evidence: { title: string; href: string; description: string };
 };
 
 const projectInventory: Project[] = [
@@ -120,8 +121,10 @@ const projectInventory: Project[] = [
       "Sales reporting and automated Meta Lead Ads imports with duplicate-lead checks.",
     ],
     links: [],
-    imageUrl: "/assets/reserve-desk/public-showcase.webp",
-    imageCaption: "Buyer website · AI-styled cover",
+    imageUrl: "/assets/reserve-desk/admin-leads.png",
+    imageAlt: "Reserve Desk lead list and detail panel with fictional prospects",
+    imageCaption: "Reserve Desk lead workspace · fictional demo data",
+    evidence: "An automated database test sends the same fictional Meta lead twice. Reserve Desk creates one lead and one notification.",
     visual: "reserve",
     gallery: [
       { heading: "Buyer website", src: "/assets/reserve-desk/public-home.jpg", alt: "The Reserve public landing page", caption: "Homepage for prospective buyers" },
@@ -132,7 +135,6 @@ const projectInventory: Project[] = [
       { src: "/assets/reserve-desk/mobile-showcase.webp", alt: "Stylized phone frame showing The Reserve property catalog", caption: "Mobile catalog · AI-styled cover" },
       { src: "/assets/reserve-desk/public-mobile.jpg", alt: "The Reserve property catalog on a phone", caption: "Property browsing on mobile" },
       { heading: "Sales workspace", src: "/assets/reserve-desk/admin-showcase.webp", alt: "Stylized browser frame around the Reserve Desk demo CRM", caption: "Reserve Desk · AI-styled cover with fictional data" },
-      { src: "/assets/reserve-desk/admin-leads.png", alt: "Reserve Desk lead list and detail panel populated with fictional prospects", caption: "Lead pipeline and follow-up actions · fictional data" },
       { src: "/assets/reserve-desk/admin-units.png", alt: "Reserve Desk inventory view with demonstration units", caption: "Filter inventory by tower, unit type, and availability · fictional data" },
       { src: "/assets/reserve-desk/admin-calculator.jpg", alt: "Reserve Desk comparison of payment terms for a fictional unit", caption: "Compare cash and installment terms · fictional unit and amounts" },
       { src: "/assets/reserve-desk/admin-calendar.png", alt: "Reserve Desk calendar month view", caption: "Calendar for follow-ups and appointments · demo workspace" },
@@ -432,31 +434,34 @@ const projectInventory: Project[] = [
 const projectOrder: ProjectKind[] = ["reserve", "aghimuan", "yhans", "rmv", "viora", "academia", "flowmoney", "shelflife", "applyph"];
 export const projects = [...projectInventory].sort((a, b) => projectOrder.indexOf(a.visual) - projectOrder.indexOf(b.visual));
 
+export const featuredProjectKinds: ProjectKind[] = ["reserve", "yhans", "shelflife"];
+
 export const skillGroups: SkillGroup[] = [
   {
-    label: "Frontend",
-    icon: "frontend",
-    accent: true,
-    skills: ["TypeScript", "JavaScript", "HTML5", "CSS3", "React", "Next.js", "Responsive Design", "Accessibility", "Tailwind CSS", "Progressive Web Apps"],
+    label: "Data & CRM",
+    skills: ["Excel", "Google Sheets", "CRM records", "Data validation", "Duplicate checks", "Case documentation"],
+    evidence: {
+      title: "Reserve Desk",
+      href: "/work/reserve/",
+      description: "Checked unit availability, organized inventory and lead records, and handled duplicate lead imports.",
+    },
   },
   {
-    label: "Backend & APIs",
-    icon: "backend",
-    skills: ["Node.js", "Express", "REST APIs", "Authentication", "Supabase", "PostgreSQL", "MongoDB", "Firebase", "Cloudflare Workers"],
+    label: "Testing",
+    skills: ["Vitest", "Playwright", "React Testing Library", "axe", "Postman"],
+    evidence: {
+      title: "Yhan’s Catering Services",
+      href: "/work/yhans/#delivery",
+      description: "Used component, browser, and accessibility tests to check a client website.",
+    },
   },
   {
-    label: "Testing & Tools",
-    icon: "tools",
-    skills: ["Git", "GitHub", "Vitest", "Playwright", "Vite", "Postman", "Vercel", "Cloudflare"],
-  },
-  {
-    label: "Additional: Android",
-    icon: "android",
-    skills: ["Kotlin", "Jetpack Compose", "Room Database", "ML Kit", "Android Studio"],
-  },
-  {
-    label: "Currently Developing",
-    icon: "engineering",
-    skills: ["Data Structures & Algorithms", "LeetCode Easy & Medium", "HackerRank Exercises", "Junior-Level System Design", "REST API Design", "Database Design", "Automated Testing", "Deployment & CI/CD"],
+    label: "Development",
+    skills: ["React", "TypeScript", "Node.js", "REST APIs", "PostgreSQL", "Git", "Kotlin", "Jetpack Compose"],
+    evidence: {
+      title: "ShelfLife",
+      href: "/work/shelflife/",
+      description: "Built an Android pantry tracker with local storage, barcode scanning, and expiry reminders.",
+    },
   },
 ];

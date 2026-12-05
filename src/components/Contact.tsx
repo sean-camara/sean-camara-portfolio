@@ -40,18 +40,14 @@ export function Contact({ contactLinks }: { contactLinks: ContactLink[] }) {
     <section className="contact-section" id="contact">
       <div className="page-shell">
         <div className="contact-top">
-          <p className="section-kicker">05 / A conversation starts here</p>
+          <p className="section-kicker">Contact</p>
           <p>
             Hiring for remote data operations, QA, or junior development?
-            <br />
-            Email me about the role.
           </p>
         </div>
         <a className="closing-signature" href="mailto:camara.sean13@gmail.com">
           <h2>
-            Let’s make
-            <br />
-            <span>it work.</span>
+            Email <span>Sean</span>
           </h2>
           <span className="closing-arrow" aria-hidden="true">
             ↗

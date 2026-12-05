@@ -26,7 +26,7 @@ const checks = [
   [showcase.includes('/work/${project.visual}/') && caseStudy.includes("Return to work"), "Shareable case-study navigation"],
   [["problem", "approach", "implementation", "delivery"].every((id) => caseStudy.includes(`id="${id}"`)), "Complete case-study sections"],
   [professionalExperience.includes("Executive Property Specialist") && professionalExperience.includes("Seller Central") && experience.includes("Third-year standing") && experience.includes("Undergraduate"), "Employment and education copy"],
-  [projects.includes('label: "Currently Developing"') && projects.includes("LeetCode Easy & Medium"), "Continued-learning areas"],
+  [["Data & CRM", "Testing", "Development"].every((label) => projects.includes(`label: "${label}"`)), "Requested capability groups"],
   [html.includes('content="https://seanjohncamara.vercel.app/og.png"') && html.includes('property="og:image:width" content="1200"') && html.includes('property="og:image:height" content="630"'), "Social image metadata"],
   [html.includes('"@type": "Person"') && html.includes('"email":"mailto:camara.sean13@gmail.com"'), "Person structured data"],
   [existsSync(resolve(root, "public/og.png")), "Open Graph image"],

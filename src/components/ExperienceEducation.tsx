@@ -75,18 +75,7 @@ export function ExperienceEducation() {
       id="education"
     >
       <div className="section-heading" data-reveal="split">
-        <div>
-          <p className="section-kicker">Education / Campus life</p>
-          <h2>
-            Building while
-            <br />
-            learning.
-          </h2>
-        </div>
-        <p className="section-intro">
-          Computer science education, continued learning, and preparation for
-          entry-level development opportunities.
-        </p>
+        <h2>Education</h2>
       </div>
 
       <div className="experience-list">
@@ -94,13 +83,9 @@ export function ExperienceEducation() {
           className="experience-entry experience-entry-education"
           data-reveal="row"
         >
-          <div className="experience-entry-side">
-            <span>01 / Education</span>
-            <span>Third-year standing</span>
-          </div>
           <div className="experience-entry-main">
             <p className="experience-context">
-              Undergraduate
+              Undergraduate · Third-year standing
             </p>
             <h3>Bachelor of Science in Computer Science</h3>
             <h4>STI College Fairview</h4>
@@ -133,13 +118,6 @@ export function ExperienceEducation() {
           </div>
         </article>
 
-        <div className="experience-availability" data-reveal="row">
-          <span>Next chapter</span>
-          <p>
-            Open to fully remote, non-voice work in data operations and CRM,
-            software QA, and junior web development.
-          </p>
-        </div>
       </div>
 
       <dialog

@@ -1,7 +1,10 @@
-import type { Project } from "../data/projects";
+import { featuredProjectKinds, type Project } from "../data/projects";
 import { ProjectMedia } from "./ProjectMedia";
 
 export function ProjectShowcase({ projects }: { projects: Project[] }) {
+  const featured = projects.filter((project) => featuredProjectKinds.includes(project.visual));
+  const remaining = projects.filter((project) => !featuredProjectKinds.includes(project.visual));
+
   return (
     <section className="work-section dark-surface" id="projects">
       <div className="page-shell">
@@ -9,7 +12,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
           <h2>Selected work</h2>
         </div>
         <div className="featured-projects">
-          {projects.slice(0, 3).map((project) => (
+          {featured.map((project) => (
             <article
               className={`project-chapter chapter-${project.visual}`}
               key={project.visual}
@@ -20,6 +23,12 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                   <div className="chapter-intro">
                     <h3>{project.title}</h3>
                     <p className="project-description">{project.summary}</p>
+                    {project.evidence && (
+                      <p className="project-evidence">
+                        <strong>Duplicate-lead test</strong>
+                        {project.evidence}
+                      </p>
+                    )}
                   </div>
                   <div className="project-actions">
                     <a
@@ -47,8 +56,8 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                 <div className="chapter-images">
                   <ProjectMedia project={project} />
                   <div className="image-caption">
-                    <span>{project.type}</span>
-                    <span>{project.status}</span>
+                    <span>{project.evidence ? project.imageCaption : project.type}</span>
+                    {!project.evidence && <span>{project.status}</span>}
                   </div>
                 </div>
               </div>
@@ -60,11 +69,12 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
             <h3>More projects</h3>
           </div>
           <div className="project-index-grid">
-            {projects.slice(3).map((project) => (
-              <article className="index-row" key={project.visual}>
-                <div className="index-image">
-                  <ProjectMedia project={project} />
-                </div>
+            {remaining.map((project) => (
+              <article
+                className="index-row"
+                key={project.visual}
+                id={`project-${project.visual}`}
+              >
                 <div className="index-title">
                   <h4>
                     <a href={`/work/${project.visual}/`}>
@@ -73,10 +83,6 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                   </h4>
                   <p>{project.type}</p>
                 </div>
-                <p>
-                  {project.summary}
-                  <small>{project.status}</small>
-                </p>
               </article>
             ))}
           </div>

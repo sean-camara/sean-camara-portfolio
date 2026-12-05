@@ -44,7 +44,7 @@ export function ProjectMedia({
           alt={
             detail
               ? (project.gallery?.[0]?.alt ?? `${project.title} website`)
-              : `${project.title} — project interface`
+              : (project.imageAlt ?? `${project.title} — project interface`)
           }
           width={size?.width}
           height={size?.height}

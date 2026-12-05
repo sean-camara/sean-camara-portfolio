@@ -20,7 +20,7 @@ export function ProjectCaseStudy({
       <header className="case-header page-shell">
         <a
           className="text-link case-back"
-          href={`/#project-${index < 3 ? project.visual : "index"}`}
+          href={`/#project-${project.visual}`}
         >
           ← Return to work
         </a>
@@ -30,10 +30,44 @@ export function ProjectCaseStudy({
         <h1>{project.title}</h1>
         <p className="case-deck">{project.summary}</p>
         <p className="project-role">{project.role}</p>
+        {project.evidence && (
+          <dl className="case-evidence" aria-label="Reserve Desk overview">
+            <div>
+              <dt>Problem</dt>
+              <dd>
+                Unit availability needed checking, and repeat imports could
+                create duplicate lead records.
+              </dd>
+            </div>
+            <div>
+              <dt>What I built and tested</dt>
+              <dd>
+                I built inventory and lead tools and added automated checks for
+                pricing, offline behavior, and sales workflows.
+              </dd>
+            </div>
+            <div>
+              <dt>Duplicate-lead test</dt>
+              <dd>{project.evidence}</dd>
+            </div>
+          </dl>
+        )}
       </header>
       <div className="case-cover dark-surface">
         <div className="page-shell">
-          <ProjectMedia key={project.visual} project={project} priority wide />
+          {project.evidence ? (
+            <a
+              className="case-cover-link"
+              href={project.imageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open full-size Reserve Desk demo capture (opens in a new tab)"
+            >
+              <ProjectMedia key={project.visual} project={project} priority wide />
+            </a>
+          ) : (
+            <ProjectMedia key={project.visual} project={project} priority wide />
+          )}
           <p className="image-caption">
             {project.imageCaption ?? `${project.title} / Interface overview`}
           </p>
