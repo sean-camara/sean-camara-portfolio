@@ -644,9 +644,6 @@ main:focus {
 .background-chapter .section-heading {
   padding-bottom: 20px;
 }
-.experience-entry-education {
-  grid-template-columns: minmax(0, 1fr);
-}
 .professional-record {
   display: grid;
   grid-template-columns: 0.6fr 1.6fr;
@@ -713,6 +710,9 @@ main:focus {
   padding-top: 30px;
   border-top: 1px solid var(--line);
 }
+.experience-entry-education {
+  grid-template-columns: minmax(0, 1fr);
+}
 .experience-entry-side {
   display: flex;
   flex-direction: column;
@@ -744,10 +744,9 @@ main:focus {
 }
 .education-card {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
+  grid-template-columns: 76px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  position: relative;
   min-height: 55px;
   padding: 5px 0;
   text-align: left;
@@ -762,16 +761,9 @@ main:focus {
   height: auto;
 }
 .education-card span {
-  display: block;
-  padding-right: 22px;
+  overflow-wrap: anywhere;
   font-size: 12px;
   line-height: 1.6;
-}
-.education-card svg {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
 }
 .experience-availability {
   display: grid;
@@ -1572,13 +1564,6 @@ main:focus {
   .experience-entry h3 {
     font-size: 26px;
   }
-  .education-gallery {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .education-card span {
-    padding-right: 20px;
-  }
   .experience-availability {
     gap: 14px;
   }
@@ -2027,6 +2012,13 @@ html {
   background: var(--paper);
 }
 
+@media (max-width: 767px) {
+  .education-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
 @media (max-width: 639px) {
   .brand-mark {
     gap: 10px;
@@ -2078,7 +2070,7 @@ html {
     aspect-ratio: 4/5;
   }
   .education-card {
-    grid-template-columns: 82px minmax(0, 1fr);
+    grid-template-columns: 82px minmax(0, 1fr) auto;
     gap: 14px;
     padding-bottom: 8px;
   }

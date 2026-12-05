@@ -196,14 +196,49 @@ test("email copy reports real success and preserves a fallback on failure", asyn
 test("school experience dialog restores focus and scrolling", async ({
   page,
 }) => {
-  const opener = page.getByRole("button", {
-    name: "View Student Council school experience",
-  });
-  await opener.click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toBeHidden();
-  await expect(opener).toBeFocused();
+  for (const title of [
+    "Student Council",
+    "PRIME representatives",
+    "XLNC · Entrepreneurship Week",
+  ]) {
+    const opener = page.getByRole("button", {
+      name: `View ${title} school experience`,
+    });
+    const dialog = page.getByRole("dialog", { name: title });
+    await opener.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+  }
+});
+test("education cards keep activity titles between their thumbnail and arrow", async ({ page }) => {
+  const cards = page.locator(".education-card");
+  await expect(cards).toHaveCount(3);
+  await page.locator(".education-gallery").scrollIntoViewIfNeeded();
+  for (const width of [390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const layout = await cards.evaluateAll((elements) => elements.map((card) => {
+      const bounds = card.getBoundingClientRect();
+      const image = card.querySelector("img")!.getBoundingClientRect();
+      const arrow = card.querySelector("svg")!.getBoundingClientRect();
+      const title = card.querySelector("span")!;
+      const text = document.createRange();
+      text.selectNodeContents(title);
+      const lines = Array.from(text.getClientRects());
+      return {
+        title: title.textContent,
+        wraps: lines.length > 1,
+        fits: image.left >= bounds.left && arrow.right <= bounds.right + 0.5 &&
+          lines.length > 0 && lines.every((line) =>
+            line.left > image.right && line.right < arrow.left &&
+            line.top >= bounds.top && line.bottom <= bounds.bottom),
+      };
+    }));
+    expect(layout.filter((card) => !card.fits), `${width}px`).toEqual([]);
+    if (width === 768) expect(layout[2].wraps, "longest title at 768px").toBe(true);
+  }
 });
 test("keyboard skip link and reduced motion keep content accessible", async ({
   page,
