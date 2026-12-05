@@ -1,8 +1,9 @@
-"""Generate Sean John Camara's one-page ATS-friendly resume PDF."""
+"""Generate Sean John Camara's public developer and Data & QA resumes."""
 
 from pathlib import Path
 from shutil import copy2
 from datetime import datetime, timezone
+from xml.sax.saxutils import escape
 
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
@@ -15,6 +16,7 @@ from pypdf.generic import DecodedStreamObject, NameObject
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "Sean_John_Camara_Resume.pdf"
 PUBLIC = ROOT / "public" / "Sean_John_Camara_Resume.pdf"
+DATA_QA_FILENAME = "Sean_John_Camara_Data_QA_Resume.pdf"
 
 PAGE_WIDTH, PAGE_HEIGHT = A4
 LEFT = 36
@@ -112,9 +114,9 @@ def apply_metadata(path: Path) -> None:
 <x:xmpmeta xmlns:x="adobe:ns:meta/">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
   <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:pdf="http://ns.adobe.com/pdf/1.3/" xmlns:xmp="http://ns.adobe.com/xap/1.0/">
-   <dc:title><rdf:Alt><rdf:li xml:lang="x-default">{TITLE}</rdf:li></rdf:Alt></dc:title>
+   <dc:title><rdf:Alt><rdf:li xml:lang="x-default">{escape(TITLE)}</rdf:li></rdf:Alt></dc:title>
    <dc:creator><rdf:Seq><rdf:li>{AUTHOR}</rdf:li></rdf:Seq></dc:creator>
-   <dc:description><rdf:Alt><rdf:li xml:lang="x-default">{SUBJECT}</rdf:li></rdf:Alt></dc:description>
+   <dc:description><rdf:Alt><rdf:li xml:lang="x-default">{escape(SUBJECT)}</rdf:li></rdf:Alt></dc:description>
    <pdf:Keywords>{KEYWORDS}</pdf:Keywords>
    <pdf:Producer>ReportLab and pypdf</pdf:Producer>
    <xmp:CreatorTool>Sean John Camara resume source (ReportLab)</xmp:CreatorTool>
@@ -163,7 +165,6 @@ def build() -> None:
         y,
         [
             ("Quezon City, Philippines", None),
-            ("+63 991 024 8649", "tel:+639910248649"),
             ("camara.sean13@gmail.com", "mailto:camara.sean13@gmail.com"),
         ],
         8.0,
@@ -211,7 +212,7 @@ def build() -> None:
     c.drawString(LEFT, y, "Customer Service Representative | Concentrix | Amazon Selling Partner Support")
     c.drawRightString(RIGHT, y, "Mar 2024 – Sep 2024")
     y -= 10.5
-    y = bullet(c, y, "Supported Amazon selling partners through case-based troubleshooting, clear guidance, documented resolutions, and coordinated issue handling.")
+    y = bullet(c, y, "Checked Seller Central account records and listings, documented troubleshooting and resolutions, and followed standard operating procedures.")
 
     # SELECTED PROJECTS
     y = section(c, "SELECTED PROJECTS", y - 4)
@@ -223,7 +224,7 @@ def build() -> None:
         ),
         (
             "Yhan's Catering Services — Paid Client Project | React / TypeScript",
-            "Building a responsive customer-facing catering website with service packages, menus, food trays, event galleries, inquiry pathways, optimized media, and production deployment."
+            "Built and deployed a responsive catering website with service packages, menus, food trays, event galleries, and inquiry links."
         ),
         (
             "RMV Stainless Steel Fabrication — Academic Capstone | React / Node.js",
@@ -282,7 +283,7 @@ def build() -> None:
     c.setFillColor(TEXT)
     c.setFont("Helvetica-Bold", 8.45)
     c.drawString(LEFT, y, "Bachelor of Science in Computer Science | STI College Fairview")
-    c.drawRightString(RIGHT, y, "Completed Third-Year Standing")
+    c.drawRightString(RIGHT, y, "Undergraduate, third-year standing")
     y -= 10.5
     y = bullet(c, y, "Coursework includes web development, database management, software engineering, systems analysis and design, object-oriented programming, Android development, .NET MAUI, and Unity.")
     y -= 2
@@ -305,5 +306,56 @@ def build() -> None:
     copy2(OUTPUT, PUBLIC)
 
 
+def build_data_qa() -> None:
+    output = OUTPUT.parent / DATA_QA_FILENAME
+    c = canvas.Canvas(str(output), pagesize=A4, pageCompression=1)
+    c.setTitle("Sean John Camara - Data Operations and Software QA Resume")
+    c.setAuthor(AUTHOR)
+    c.setSubject("Data Operations and Software QA")
+
+    width = RIGHT - LEFT
+    y = draw_wrapped(c, AUTHOR.upper(), LEFT, PAGE_HEIGHT - 54, width, 21, 28, font="Helvetica-Bold")
+    y = draw_wrapped(c, "Data Operations | CRM Records | Software QA", LEFT, y, width, 12, 20)
+    y = draw_wrapped(c, "Quezon City, Philippines | camara.sean13@gmail.com", LEFT, y, width, 10.5, 16)
+    y = draw_wrapped(c, "seanjohncamara.vercel.app", LEFT, y, width, 10.5, 16)
+    y = draw_wrapped(c, "Available immediately for fully remote, non-voice work", LEFT, y, width, 10.5, 16)
+
+    sections = [
+        ("SUMMARY", [
+            (None, "Experience verifying property inventory, resolving availability discrepancies, and checking Amazon Seller Central records. Built a CRM to organize property and lead records and added automated checks for pricing and sales workflows."),
+        ]),
+        ("SKILLS", [
+            (None, "Microsoft Excel, Google Sheets, data validation, CRM records, duplicate-record checks, case documentation, standard operating procedures (SOPs), and automated software testing with Vitest and Playwright."),
+        ]),
+        ("EXPERIENCE", [
+            ("Executive Property Specialist | The Reserve by Primehomes | Ended Dec 2026",
+             "Verified unit inventory records, reviewed availability, and resolved discrepancies in unit status."),
+            ("Customer Service Representative | Concentrix | Mar-Sep 2024",
+             "For Amazon Selling Partner Support, checked Seller Central account records and listings, documented cases and resolutions, and followed SOPs for troubleshooting and case handling."),
+        ]),
+        ("SELECTED PROJECTS", [
+            ("Reserve Desk | Property inventory and lead CRM",
+             "Built a CRM for 300+ property inventory records. Added duplicate checks for repeat Meta Lead Ads imports and automated checks for pricing, offline behavior, and sales workflows. The public case study uses demo data."),
+            ("Yhan's Catering Services | Web QA",
+             "Used Vitest, React Testing Library, Playwright, and axe to check application behavior, browser workflows, and accessibility."),
+        ]),
+        ("EDUCATION", [
+            ("STI College Fairview", "BS Computer Science undergraduate, third-year standing."),
+        ]),
+    ]
+    for heading, entries in sections:
+        y = section(c, heading, y - 13)
+        for label, body in entries:
+            if label:
+                y = draw_wrapped(c, label, LEFT, y, width, 10.5, 17, font="Helvetica-Bold")
+            y = draw_wrapped(c, body, LEFT, y, width, 10.5, 15) - 6
+
+    if y < 42:
+        raise ValueError("Data & QA resume exceeds the one-page layout")
+    c.save()
+    copy2(output, ROOT / "public" / DATA_QA_FILENAME)
+
+
 if __name__ == "__main__":
     build()
+    build_data_qa()

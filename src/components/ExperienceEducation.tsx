@@ -96,11 +96,11 @@ export function ExperienceEducation() {
         >
           <div className="experience-entry-side">
             <span>01 / Education</span>
-            <time dateTime="2023">2023 — 2027</time>
+            <span>Third-year standing</span>
           </div>
           <div className="experience-entry-main">
             <p className="experience-context">
-              Currently enrolled · Expected Graduation: 2027
+              Undergraduate
             </p>
             <h3>Bachelor of Science in Computer Science</h3>
             <h4>STI College Fairview</h4>
@@ -136,9 +136,8 @@ export function ExperienceEducation() {
         <div className="experience-availability" data-reveal="row">
           <span>Next chapter</span>
           <p>
-            Interested in junior developer roles, internships, freelance
-            projects, and contract work, applying what I’m learning through
-            independent web and Android projects.
+            Open to fully remote, non-voice work in data operations and CRM,
+            software QA, and junior web development.
           </p>
         </div>
       </div>

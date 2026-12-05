@@ -5,7 +5,7 @@ export function Hero() {
     <section className="hero page-shell" id="home">
       <div className="hero-eyebrow">
         <p>Full-Stack Web & Android Developer</p>
-        <span>Based in the Philippines</span>
+        <span>Quezon City, Philippines</span>
       </div>
       <div className="hero-grid">
         <div className="hero-copy">
@@ -21,8 +21,8 @@ export function Hero() {
             </span>
           </h1>
           <p className="hero-statement">
-            I design and build full-stack web applications and native Android
-            apps.
+            Available immediately for fully remote, non-voice roles in data
+            operations and CRM, software QA, and junior web development.
           </p>
           <div className="hero-actions">
             <a className="button-primary" href="#projects">
@@ -33,7 +33,10 @@ export function Hero() {
                 Get in touch <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a href="/Sean_John_Camara_Resume.pdf" download>
-                Download résumé <ArrowDownToLine size={16} aria-hidden="true" />
+                Developer résumé <ArrowDownToLine size={16} aria-hidden="true" />
+              </a>
+              <a href="/Sean_John_Camara_Data_QA_Resume.pdf" download>
+                Data &amp; QA résumé <ArrowDownToLine size={16} aria-hidden="true" />
               </a>
             </div>
           </div>

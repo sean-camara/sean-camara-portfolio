@@ -239,10 +239,11 @@ main:focus {
 .hero-eyebrow {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   text-transform: uppercase;
   letter-spacing: 0.035em;
   color: var(--muted);
-  gap: 20px;
+  gap: 4px 20px;
 }
 .hero-actions {
   display: flex;
@@ -1345,9 +1346,6 @@ main:focus {
   .mobile-panel > a + a {
     border-top: 1px solid var(--line);
   }
-  .hero-eyebrow > span {
-    display: none;
-  }
   .frame-label span:last-child {
     display: none;
   }
@@ -2222,6 +2220,9 @@ html {
   }
 }
 @media (min-width: 640px) and (max-height: 540px) and (max-width: 899px) {
+  .hero {
+    padding-top: 12px;
+  }
   .hero-grid {
     min-height: 0;
     padding-block: 12px 18px;
@@ -2235,7 +2236,7 @@ html {
   }
   .hero-statement,
   .hero-actions {
-    margin-top: 14px;
+    margin-top: 10px;
   }
 }
 @media print {

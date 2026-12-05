@@ -42,9 +42,9 @@ export function Contact({ contactLinks }: { contactLinks: ContactLink[] }) {
         <div className="contact-top">
           <p className="section-kicker">05 / A conversation starts here</p>
           <p>
-            Have a website, web app, or Android project in mind?
+            Hiring for remote data operations, QA, or junior development?
             <br />
-            Tell me what you’re working on.
+            Email me about the role.
           </p>
         </div>
         <a className="closing-signature" href="mailto:camara.sean13@gmail.com">
@@ -91,9 +91,6 @@ export function Contact({ contactLinks }: { contactLinks: ContactLink[] }) {
                   {link.label} <span aria-hidden="true">↗</span>
                 </a>
               ))}
-            <a href="tel:+639910248649">
-              +63 991 024 8649 <span aria-hidden="true">↗</span>
-            </a>
           </div>
         </div>
       </div>

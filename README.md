@@ -28,9 +28,9 @@ The build type-checks, bundles, and prerenders the homepage, nine case studies, 
 - Styles: `src/editorial.css`.
 - Media dimensions: `src/data/media.json`. Update this manifest when replacing an image.
 - Identity and metadata: `src/data/site.ts`, `index.html`, and `scripts/prerender.mjs`.
-- The existing résumé remains at `/Sean_John_Camara_Resume.pdf`; it was not regenerated.
+- Download the developer résumé at `/Sean_John_Camara_Resume.pdf` or the Data & QA résumé at `/Sean_John_Camara_Data_QA_Resume.pdf`. Run `python resume/generate_resume.py` with ReportLab and pypdf installed to regenerate both.
 
-Native anchors and separately rendered pages support direct links, browser history, and useful content without JavaScript. Contact uses actual email/phone/profile links; clipboard feedback reflects genuine success or failure.
+Native anchors and separately rendered pages support direct links, browser history, and useful content without JavaScript. Contact uses email and public profile links. Clipboard feedback reflects genuine success or failure.
 
 ## Design and motion
 
@@ -40,7 +40,7 @@ The hero headline uses a short CSS entrance. CSS also handles hover feedback and
 
 ## Deployment
 
-Vercel continues to serve `dist/`. `vercel.json` enables canonical trailing slashes for the static case-study directories. The build generates per-page metadata, a complete sitemap, and useful static HTML, and inlines the small stylesheet to eliminate its initial loading round trip. **No production deployment was performed.**
+The `portfolio-site` Vercel project serves `dist/` at `https://seanjohncamara.vercel.app/` from this repository's `main` branch. `vercel.json` enables canonical trailing slashes for the static case-study directories. The build generates per-page metadata, a complete sitemap, and useful static HTML, and inlines the small stylesheet to eliminate its initial loading round trip.
 
 ## Verification and limits
 

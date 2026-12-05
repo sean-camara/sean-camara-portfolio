@@ -94,7 +94,7 @@ export function Header({ isHome }: { isHome: boolean }) {
                 menu.querySelector("summary")?.focus();
               }}
             >
-              Download résumé <span aria-hidden="true">↓</span>
+              Developer résumé <span aria-hidden="true">↓</span>
             </a>
           </nav>
         </details>

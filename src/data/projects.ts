@@ -108,15 +108,16 @@ const projectInventory: Project[] = [
     status: "Portfolio walkthrough",
     context: "Independent project for my real estate sales workflow at Primehomes",
     role: "Designer and full-stack developer",
-    summary: "A public condominium showcase and a private sales workspace for leads, inventory, payment estimates, and reports.",
-    description: "The Reserve helps buyers explore condominiums and request a viewing. Reserve Desk brings the day-to-day sales workflow into one private workspace.",
+    summary: "I built Reserve Desk to track 300+ property inventory records. It helps verify unit availability and prevent duplicate lead imports. I added automated checks for pricing and sales workflows.",
+    description: "Reserve Desk is a CRM built to manage 300+ property inventory records, check unit availability, and keep lead records organized. The companion website lets buyers browse condominiums and request a viewing. The walkthrough uses demo data.",
     tech: ["React", "TypeScript", "Supabase", "Cloudflare Workers", "Meta Lead Ads"],
     highlights: [
       "Public property listings, floor plans, amenities, and a viewing-request form.",
       "Searchable unit inventory organized by tower, unit type, and availability.",
+      "Inventory checks support manual validation and help resolve conflicting availability records.",
       "Lead records with contact details, pipeline stages, activity, and follow-up scheduling.",
       "Payment-term comparisons, saved estimates, and downloadable PDF documents.",
-      "Sales reporting and a Meta Lead Ads integration built to import inquiries automatically.",
+      "Sales reporting and automated Meta Lead Ads imports with duplicate-lead checks.",
     ],
     links: [],
     imageUrl: "/assets/reserve-desk/public-showcase.webp",
@@ -150,7 +151,7 @@ const projectInventory: Project[] = [
         "Handling repeated webhook deliveries without creating a second record for the same Meta lead.",
         "Keeping the public catalog separate from internal lead records, estimates, and activity.",
       ],
-      testing: "The project includes automated checks for pricing calculations, offline behavior, and the sales workflow. The workspace screenshots were captured with fictional leads, units, and activity in an isolated demo.",
+      testing: "Automated checks cover pricing calculations, offline behavior, and the sales workflow. The walkthrough uses fictional leads, units, and activity captured in an isolated demo.",
       deployment: "The project uses Cloudflare for hosting. The screenshots on this page provide a walkthrough of both interfaces.",
       lessons: [
         "Unit availability and the next follow-up should be easy to find during a buyer conversation.",
@@ -428,8 +429,7 @@ const projectInventory: Project[] = [
   },
 ];
 
-// Preserve the requested work order; retain the newer ApplyPH project in the index.
-const projectOrder: ProjectKind[] = ["aghimuan", "yhans", "rmv", "reserve", "viora", "academia", "flowmoney", "shelflife", "applyph"];
+const projectOrder: ProjectKind[] = ["reserve", "aghimuan", "yhans", "rmv", "viora", "academia", "flowmoney", "shelflife", "applyph"];
 export const projects = [...projectInventory].sort((a, b) => projectOrder.indexOf(a.visual) - projectOrder.indexOf(b.visual));
 
 export const skillGroups: SkillGroup[] = [

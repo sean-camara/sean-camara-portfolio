@@ -32,13 +32,17 @@ test("identity, work order, resume, and verified contact links", async ({
   await expect(page.locator(".hero-eyebrow")).toContainText(
     "Full-Stack Web & Android Developer",
   );
+  await expect(page.locator(".hero-eyebrow")).toContainText("Quezon City, Philippines");
+  await expect(page.locator(".hero-statement")).toContainText(
+    "Available immediately for fully remote, non-voice roles",
+  );
   await expect(page.locator(".project-chapter h3")).toHaveText([
+    "The Reserve & Reserve Desk",
     "Aghimuan Creatives",
     "Yhan’s Catering Services",
-    "RMV Stainless Steel Fabrication",
   ]);
   const indexLinks = page.locator(".index-row").getByRole("link");
-  const indexTitles = ["The Reserve & Reserve Desk", "Viora", "AcademiaZen", "FlowMoney", "ShelfLife", "ApplyPH"];
+  const indexTitles = ["RMV Stainless Steel Fabrication", "Viora", "AcademiaZen", "FlowMoney", "ShelfLife", "ApplyPH"];
   await expect(indexLinks).toHaveCount(indexTitles.length);
   for (const [index, title] of indexTitles.entries())
     await expect(indexLinks.nth(index)).toHaveAccessibleName(title);
@@ -49,10 +53,10 @@ test("identity, work order, resume, and verified contact links", async ({
     ".project-chapter .project-media img, .index-row .project-media img",
   );
   const originalCovers = [
+    "/assets/reserve-desk/public-showcase.webp",
     "/assets/aghimuan-creatives-showcase.webp",
     "/assets/optimized/yhans-catering-showcase.webp",
     "/assets/rmv-showcase.webp",
-    "/assets/reserve-desk/public-showcase.webp",
     "/assets/viora/cover.webp",
     "/assets/academiazen-showcase.webp",
     "/assets/flowmoney-showcase.webp",
@@ -73,14 +77,18 @@ test("identity, work order, resume, and verified contact links", async ({
       )
       .toBe(true);
   }
-  await expect(page.locator(".hero a[download]")).toHaveAttribute(
-    "href",
-    "/Sean_John_Camara_Resume.pdf",
-  );
-  const resume = await request.get("/Sean_John_Camara_Resume.pdf");
-  expect(resume.status()).toBe(200);
-  expect((await resume.body()).subarray(0, 4).toString()).toBe("%PDF");
-  expect(existsSync(resolve("public/Sean_John_Camara_Resume.pdf"))).toBe(true);
+  for (const [name, file] of [
+    ["Developer résumé", "Sean_John_Camara_Resume.pdf"],
+    ["Data & QA résumé", "Sean_John_Camara_Data_QA_Resume.pdf"],
+  ]) {
+    const link = page.locator(".hero").getByRole("link", { name });
+    await expect(link).toHaveAttribute("href", `/${file}`);
+    await expect(link).toHaveAttribute("download", "");
+    const resume = await request.get(`/${file}`);
+    expect(resume.status()).toBe(200);
+    expect((await resume.body()).subarray(0, 4).toString()).toBe("%PDF");
+    expect(existsSync(resolve("public", file))).toBe(true);
+  }
   await expect(page.locator('a[href="#"]')).toHaveCount(0);
   await expect(
     page.locator('a[href="mailto:camara.sean13@gmail.com"]').first(),
@@ -99,7 +107,7 @@ test("mobile menu fits short screens, closes on Escape, and handles anchor navig
     "Capabilities",
     "About",
     "Contact",
-    "Download résumé ↓",
+    "Developer résumé ↓",
   ]);
   await expect(page.locator("#page-content")).not.toHaveAttribute("inert", "");
   expect(
@@ -125,19 +133,19 @@ test("case-study navigation, direct URLs, back, and page metadata", async ({
 }) => {
   await page
     .getByRole("link", {
-      name: "Read case study: RMV Stainless Steel Fabrication",
+      name: "Read case study: The Reserve & Reserve Desk",
     })
     .click();
-  await expect(page).toHaveURL(/\/work\/rmv\/?$/);
+  await expect(page).toHaveURL(/\/work\/reserve\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "RMV Stainless Steel Fabrication",
+    "The Reserve & Reserve Desk",
   );
   await expect(page).toHaveTitle(
-    "RMV Stainless Steel Fabrication | Sean John Camara",
+    "The Reserve & Reserve Desk | Sean John Camara",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "https://seanjohncamara.vercel.app/work/rmv/",
+    "https://seanjohncamara.vercel.app/work/reserve/",
   );
   await page.goBack();
   await expect(page.locator("#projects")).toBeVisible();
@@ -211,6 +219,8 @@ for (const viewport of [
       await page.setViewportSize(viewport);
       if (viewport.width <= 390 || viewport.height <= 390) {
         await page.goto("/");
+        await expect(page.getByText("Quezon City, Philippines", { exact: true }).first()).toBeVisible();
+        await expect(page.locator(".hero-statement")).toBeInViewport({ ratio: 1 });
         await expect(
           page.getByRole("link", { name: "View selected work" }),
         ).toBeInViewport({ ratio: 1 });
@@ -314,7 +324,7 @@ test("production browser smoke and visual evidence", async ({ page }) => {
     "home",
     "projects",
     "project-yhans",
-    "project-rmv",
+    "project-reserve",
     "project-index",
     "skills",
     "about",

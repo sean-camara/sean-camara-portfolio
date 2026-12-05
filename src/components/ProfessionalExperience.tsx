@@ -29,11 +29,11 @@ export function ProfessionalExperience() {
           </span>
           <div className="professional-record-meta">
             <span>Employment period</span>
-            <strong><time dateTime="2026-08">Aug 2026</time> — Present</strong>
+            <strong>2026 · Ended <time dateTime="2026-12">Dec 2026</time></strong>
           </div>
           <div className="professional-record-meta">
             <span>Company</span>
-            <strong>Primehomes</strong>
+            <strong>The Reserve by Primehomes</strong>
           </div>
         </aside>
 
@@ -41,7 +41,7 @@ export function ProfessionalExperience() {
           <header className="professional-record-header">
             <div>
               <p>Real estate sales</p>
-              <h3>Property Executive Specialist</h3>
+              <h3>Executive Property Specialist</h3>
             </div>
           </header>
 
@@ -49,23 +49,22 @@ export function ProfessionalExperience() {
             <li>
               <span>01</span>
               <p>
-                Sell high-end condominiums priced from ₱9 million to ₱30 million,
-                communicate with prospective buyers, and manage my Meta ad campaigns.
+                Verified property inventory records and resolved discrepancies
+                in unit availability.
               </p>
             </li>
             <li>
               <span>02</span>
               <p>
-                Built a CRM to track unit availability and inventory, automatically
-                calculate costs based on payment terms, and save and export reports
-                as PDFs.
+                Built Reserve Desk, a CRM for tracking unit inventory, preparing
+                payment estimates, and exporting PDF reports.
               </p>
             </li>
             <li>
               <span>03</span>
               <p>
-                Integrated the Meta Ads API to import leads automatically. The CRM
-                also lets me add, view, update, and delete lead records.
+                Built a Meta Lead Ads import with a check to prevent repeated
+                deliveries from creating duplicate lead records.
               </p>
             </li>
           </ol>
@@ -108,22 +107,21 @@ export function ProfessionalExperience() {
             <li>
               <span>01</span>
               <p>
-                Supported Amazon selling partners with account and platform
-                concerns through clear, case-based troubleshooting and guidance.
+                Checked account records and product listings in Seller Central
+                while troubleshooting issues for Amazon selling partners.
               </p>
             </li>
             <li>
               <span>02</span>
               <p>
-                Documented customer interactions, followed support procedures,
-                and coordinated issue resolution across support channels.
+                Documented cases, troubleshooting steps, and resolutions.
               </p>
             </li>
             <li>
               <span>03</span>
               <p>
-                Applied structured problem-solving and professional
-                communication while handling detailed platform concerns.
+                Followed standard operating procedures (SOPs) for case handling
+                and issue resolution.
               </p>
             </li>
           </ol>
