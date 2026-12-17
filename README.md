@@ -22,7 +22,7 @@ The build type-checks, bundles, and prerenders the homepage, nine case studies, 
 
 ## Pages and content
 
-- Home: identity, selected work, project index, employment, capabilities, about, education, credentials, contact.
+- Home: identity, selected work, project index, employment, capabilities, about, credentials, contact.
 - Case studies: `/work/aghimuan/`, `/work/yhans/`, `/work/rmv/`, `/work/reserve/`, `/work/viora/`, `/work/academia/`, `/work/flowmoney/`, `/work/shelflife/`, `/work/applyph/`.
 - Project facts: `src/data/projects.ts`. All documented roles, scope, technical details, and limitations are retained.
 - Styles: `src/editorial.css`.
