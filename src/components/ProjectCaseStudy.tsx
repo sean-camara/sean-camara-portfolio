@@ -1,9 +1,65 @@
-import { Fragment } from "react";
+import { useState, type ReactNode } from "react";
 import type { Project } from "../data/projects";
 import { ProjectMedia } from "./ProjectMedia";
 import dimensions from "../data/media.json";
 
-const imageSizes: Record<string, { width: number; height: number }> = dimensions;
+const imageSizes: Record<string, { width: number; height: number }> =
+  dimensions;
+
+function Walkthrough({
+  count,
+  children,
+}: {
+  count: number;
+  children: ReactNode;
+}) {
+  const [strip, setStrip] = useState<HTMLDivElement | null>(null);
+  const [current, setCurrent] = useState(0);
+  const move = (step: number) => {
+    if (!strip) return;
+    const index = (current + step + count) % count;
+    strip.scrollTo({ left: strip.clientWidth * index });
+  };
+  return (
+    <section id="walkthrough" aria-label="Project screenshots">
+      <div className="gallery-heading">
+        <h2>Walkthrough</h2>
+        {strip && count > 1 && (
+          <div className="gallery-controls">
+            <button
+              type="button"
+              aria-label="Previous screenshot"
+              onClick={() => move(-1)}
+            >
+              ←
+            </button>
+            <span className="mono" aria-live="polite">
+              {current + 1} / {count}
+            </span>
+            <button
+              type="button"
+              aria-label="Next screenshot"
+              onClick={() => move(1)}
+            >
+              →
+            </button>
+          </div>
+        )}
+      </div>
+      <div
+        className="gallery-strip"
+        ref={setStrip}
+        onScroll={({ currentTarget }) =>
+          setCurrent(
+            Math.round(currentTarget.scrollLeft / currentTarget.clientWidth),
+          )
+        }
+      >
+        {children}
+      </div>
+    </section>
+  );
+}
 
 export function ProjectCaseStudy({
   project,
@@ -16,12 +72,9 @@ export function ProjectCaseStudy({
   const next = projects[(index + 1) % projects.length];
   const previous = projects[(index - 1 + projects.length) % projects.length];
   return (
-    <article className="case-study">
+    <article className={`case-study case-${project.visual}`}>
       <header className="case-header page-shell">
-        <a
-          className="text-link case-back"
-          href={`/#project-${project.visual}`}
-        >
+        <a className="text-link case-back" href={`/#project-${project.visual}`}>
           ← Return to work
         </a>
         <p className="section-kicker">
@@ -30,31 +83,9 @@ export function ProjectCaseStudy({
         <h1>{project.title}</h1>
         <p className="case-deck">{project.summary}</p>
         <p className="project-role">{project.role}</p>
-        {project.evidence && (
-          <dl className="case-evidence" aria-label="Reserve Desk overview">
-            <div>
-              <dt>Problem</dt>
-              <dd>
-                Unit availability needed checking, and repeat imports could
-                create duplicate lead records.
-              </dd>
-            </div>
-            <div>
-              <dt>What I built and tested</dt>
-              <dd>
-                I built inventory and lead tools and added automated checks for
-                pricing, offline behavior, and sales workflows.
-              </dd>
-            </div>
-            <div>
-              <dt>Duplicate-lead test</dt>
-              <dd>{project.evidence}</dd>
-            </div>
-          </dl>
-        )}
       </header>
-      <div className="case-cover dark-surface">
-        <div className="page-shell">
+      <div className="case-cover page-shell">
+        <div>
           {project.evidence ? (
             <a
               className="case-cover-link"
@@ -63,10 +94,10 @@ export function ProjectCaseStudy({
               rel="noopener noreferrer"
               aria-label="Open full-size Reserve Desk demo capture (opens in a new tab)"
             >
-              <ProjectMedia key={project.visual} project={project} priority wide />
+              <ProjectMedia key={project.visual} project={project} priority />
             </a>
           ) : (
-            <ProjectMedia key={project.visual} project={project} priority wide />
+            <ProjectMedia key={project.visual} project={project} priority />
           )}
           <p className="image-caption">
             {project.imageCaption ?? `${project.title} / Interface overview`}
@@ -85,6 +116,11 @@ export function ProjectCaseStudy({
           </div>
         </dl>
         <div className="case-links">
+          {!project.links.length && project.gallery && (
+            <a className="button-primary" href="#walkthrough">
+              View walkthrough ↓
+            </a>
+          )}
           {project.links.map((link) => (
             <a
               className={link.kind === "demo" ? "button-primary" : "text-link"}
@@ -105,22 +141,20 @@ export function ProjectCaseStudy({
           <nav aria-label="Case study contents">
             <a href="#problem">Problem</a>
             <a href="#approach">Approach</a>
-            {project.gallery?.some((shot) => shot.heading) && (
-              <a href="#walkthrough">Walkthrough</a>
-            )}
+            {project.gallery && <a href="#walkthrough">Walkthrough</a>}
             <a href="#implementation">Implementation</a>
             <a href="#delivery">Delivery & lessons</a>
           </nav>
         </aside>
         <div className="case-story">
           <section id="problem">
-            <p className="section-kicker">01 / Context</p>
-            <h2>The problem to solve.</h2>
+            <p className="section-kicker">01 / Brief</p>
+            <h2>The problem</h2>
             <p>{project.caseStudy.problem}</p>
           </section>
           <section id="approach">
-            <p className="section-kicker">02 / Approach</p>
-            <h2>From need to interface.</h2>
+            <p className="section-kicker">02 / Design</p>
+            <h2>My approach</h2>
             <p>{project.caseStudy.solution}</p>
             <h3>What I built</h3>
             <ul>
@@ -130,43 +164,47 @@ export function ProjectCaseStudy({
             </ul>
           </section>
           {project.gallery && (
-            <div id="walkthrough" className={project.visual === "viora" ? "phone-walkthrough" : undefined}>
+            <Walkthrough count={project.gallery.length}>
               {project.gallery.map((shot) => {
                 const size = imageSizes[shot.src];
                 const portrait = size && size.height > size.width;
                 const narrow = project.visual === "shelflife" || portrait;
                 return (
-                  <Fragment key={shot.src}>
-                    {shot.heading && <h3>{shot.heading}</h3>}
-                    <figure className={narrow ? "case-gallery case-gallery-phone" : "case-gallery"}>
-                      <a
-                        href={shot.src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open full-size ${shot.caption}`}
-                      >
-                        <img
-                          src={shot.src}
-                          alt={shot.alt}
-                          loading="lazy"
-                          decoding="async"
-                          width={size?.width}
-                          height={size?.height}
-                        />
-                      </a>
-                      <figcaption>
-                        {shot.caption}
-                        <span>Open full size ↗</span>
-                      </figcaption>
-                    </figure>
-                  </Fragment>
+                  <figure
+                    key={shot.src}
+                    className={
+                      narrow
+                        ? "case-gallery case-gallery-phone"
+                        : "case-gallery"
+                    }
+                  >
+                    <a
+                      href={shot.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open full-size ${shot.caption}`}
+                    >
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        loading="lazy"
+                        decoding="async"
+                        width={size?.width}
+                        height={size?.height}
+                      />
+                    </a>
+                    <figcaption>
+                      {shot.heading && <strong>{shot.heading} · </strong>}
+                      {shot.caption} <span>Open full size ↗</span>
+                    </figcaption>
+                  </figure>
                 );
               })}
-            </div>
+            </Walkthrough>
           )}
           <section id="implementation">
-            <p className="section-kicker">03 / Implementation</p>
-            <h2>How it fits together.</h2>
+            <p className="section-kicker">03 / Engineering</p>
+            <h2>Implementation</h2>
             <p>{project.caseStudy.architecture}</p>
             <h3>Technologies</h3>
             <ul className="tech-list">
@@ -188,10 +226,16 @@ export function ProjectCaseStudy({
             </ul>
           </section>
           <section id="delivery">
-            <p className="section-kicker">04 / Delivery & lessons</p>
-            <h2>Built, tested, and still learning.</h2>
+            <p className="section-kicker">04 / Review</p>
+            <h2>Testing & delivery</h2>
             <h3>Testing</h3>
             <p>{project.caseStudy.testing}</p>
+            {project.evidence && (
+              <p className="case-evidence project-evidence">
+                <strong>Duplicate-lead test</strong>
+                {project.evidence}
+              </p>
+            )}
             <h3>Deployment</h3>
             <p>{project.caseStudy.deployment}</p>
             <h3>What I took forward</h3>

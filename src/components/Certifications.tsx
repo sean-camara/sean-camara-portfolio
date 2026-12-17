@@ -33,7 +33,7 @@ export function Certifications() {
       className="editorial-section page-shell certifications-section"
       id="certifications"
     >
-      <div className="section-heading" data-reveal="split">
+      <div className="section-heading">
         <h2>Credentials</h2>
       </div>
 
@@ -41,19 +41,25 @@ export function Certifications() {
         {certifications.map((certification) => (
           <a
             className="certification-card"
-            data-reveal="card"
             key={certification.title}
             href={certification.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${certification.action}: ${certification.title} (opens in a new tab)`}
+            aria-description={`${certification.action} (opens in a new tab)`}
           >
             <div className="certification-preview">
-              <img src={certification.image} alt="" loading="lazy" decoding="async" />
+              <img
+                src={certification.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="certification-body">
               <h3>{certification.title}</h3>
-              <p>{certification.date} · {certification.type}</p>
+              <p>
+                {certification.date} · {certification.type}
+              </p>
             </div>
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>

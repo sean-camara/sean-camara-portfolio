@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 
 const educationMemories = [
@@ -36,13 +36,13 @@ export function ExperienceEducation() {
   const scrollPositionRef = useRef(0);
   const frameRef = useRef(0);
 
-  const restoreScrollPosition = () => {
+  const restoreScrollPosition = useCallback(() => {
     window.scrollTo(0, scrollPositionRef.current);
     cancelAnimationFrame(frameRef.current);
     frameRef.current = window.requestAnimationFrame(() =>
       window.scrollTo(0, scrollPositionRef.current),
     );
-  };
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -55,7 +55,7 @@ export function ExperienceEducation() {
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [selectedMemory]);
+  }, [selectedMemory, restoreScrollPosition]);
 
   useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
@@ -74,51 +74,38 @@ export function ExperienceEducation() {
       className="editorial-section page-shell education-section"
       id="education"
     >
-      <div className="section-heading" data-reveal="split">
+      <div className="section-heading">
         <h2>Education</h2>
       </div>
 
-      <div className="experience-list">
-        <article
-          className="experience-entry experience-entry-education"
-          data-reveal="row"
-        >
-          <div className="experience-entry-main">
-            <p className="experience-context">
-              Undergraduate · Third-year standing
-            </p>
-            <h3>Bachelor of Science in Computer Science</h3>
-            <h4>STI College Fairview</h4>
-            <div className="education-gallery" aria-label="School experiences">
-              {educationMemories.map((memory, index) => (
-                <button
-                  className="education-card"
-                  type="button"
-                  key={memory.title}
-                  onClick={(event) => {
-                    scrollPositionRef.current = window.scrollY;
-                    openerRef.current = event.currentTarget;
-                    setSelectedMemory(index);
-                  }}
-                  aria-label={`View ${memory.title} school experience`}
-                >
-                  <img
-                    src={memory.image}
-                    alt={memory.alt}
-                    loading="lazy"
-                    decoding="async"
-                    width="960"
-                    height="682"
-                  />
-                  <span>{memory.title}</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </article>
-
-      </div>
+      <article>
+        <div className="education-gallery">
+          {educationMemories.map((memory, index) => (
+            <button
+              className="education-card"
+              type="button"
+              key={memory.title}
+              onClick={(event) => {
+                scrollPositionRef.current = window.scrollY;
+                openerRef.current = event.currentTarget;
+                setSelectedMemory(index);
+              }}
+              aria-label={`View ${memory.title} school experience`}
+            >
+              <img
+                src={memory.image}
+                alt={memory.alt}
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="682"
+              />
+              <span>{memory.title}</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      </article>
 
       <dialog
         className="education-modal"

@@ -1,126 +1,46 @@
 export function ProfessionalExperience() {
   return (
     <section
-      className="editorial-section page-shell professional-experience-section"
+      className="page-shell editorial-section experience"
       id="experience"
     >
-      <div className="section-heading" data-reveal="split">
-        <div>
-          <h2>Experience</h2>
-        </div>
-        <p className="section-intro">
-          Experience in real estate sales, CRM development, and customer
-          support.
-        </p>
+      <div className="section-heading">
+        <h2>Experience</h2>
       </div>
-
-      <article className="professional-record">
-        <aside
-          className="professional-record-rail"
-          aria-label="Employment details"
-        >
-          <span className="professional-record-number" aria-hidden="true">
-            01
-          </span>
-          <div className="professional-record-meta">
-            <span>Employment period</span>
-            <strong>2026 · Ended <time dateTime="2026-12">Dec 2026</time></strong>
-          </div>
-          <div className="professional-record-meta">
-            <span>Company</span>
-            <strong>The Reserve by Primehomes</strong>
-          </div>
-        </aside>
-
-        <div className="professional-record-main">
-          <header className="professional-record-header">
-            <div>
-              <p>Real estate sales</p>
-              <h3>Executive Property Specialist</h3>
-            </div>
-          </header>
-
-          <ol className="professional-record-notes">
-            <li>
-              <span>01</span>
-              <p>
-                Verified property inventory records and resolved discrepancies
-                in unit availability.
-              </p>
-            </li>
-            <li>
-              <span>02</span>
-              <p>
-                Built Reserve Desk, a CRM for tracking unit inventory, preparing
-                payment estimates, and exporting PDF reports.
-              </p>
-            </li>
-            <li>
-              <span>03</span>
-              <p>
-                Built a Meta Lead Ads import with a check to prevent repeated
-                deliveries from creating duplicate lead records.
-              </p>
-            </li>
-          </ol>
-          <a className="text-link" href="/work/reserve/">
-            View the Reserve Desk case study <span aria-hidden="true">↗</span>
+      <article className="record">
+        <p className="mono">
+          2026 · Ended <time dateTime="2026-12">Dec 2026</time>
+        </p>
+        <div>
+          <h3>Executive Property Specialist</h3>
+          <p>The Reserve by Primehomes</p>
+        </div>
+        <div>
+          <p>
+            I checked which units were available and resolved conflicting
+            inventory records. I built Reserve Desk independently for my sales
+            work so I could track inquiries, compare payment terms and prepare
+            PDF estimates.
+          </p>
+          <a className="text-link" href="/work/reserve/#delivery">
+            How I handled repeat leads ↗
           </a>
         </div>
       </article>
-
-      <article className="professional-record" data-reveal="row">
-        <aside
-          className="professional-record-rail"
-          aria-label="Employment details"
-        >
-          <span className="professional-record-number" aria-hidden="true">
-            02
-          </span>
-          <div className="professional-record-meta">
-            <span>Employment period</span>
-            <time dateTime="2024-03">Mar 2024 — Sep 2024</time>
-          </div>
-          <div className="professional-record-meta">
-            <span>Company</span>
-            <strong>Concentrix</strong>
-          </div>
-        </aside>
-
-        <div className="professional-record-main">
-          <header className="professional-record-header">
-            <div>
-              <p>Customer operations</p>
-              <h3>Customer Service Representative</h3>
-            </div>
-            <span className="professional-record-account">
-              Amazon Selling Partner Support
-            </span>
-          </header>
-
-          <ol className="professional-record-notes">
-            <li>
-              <span>01</span>
-              <p>
-                Checked account records and product listings in Seller Central
-                while troubleshooting issues for Amazon selling partners.
-              </p>
-            </li>
-            <li>
-              <span>02</span>
-              <p>
-                Documented cases, troubleshooting steps, and resolutions.
-              </p>
-            </li>
-            <li>
-              <span>03</span>
-              <p>
-                Followed standard operating procedures (SOPs) for case handling
-                and issue resolution.
-              </p>
-            </li>
-          </ol>
+      <article className="record">
+        <p className="mono">
+          <time dateTime="2024-03">Mar 2024</time> —{" "}
+          <time dateTime="2024-09">Sep 2024</time>
+        </p>
+        <div>
+          <h3>Customer Service Representative</h3>
+          <p>Concentrix · Amazon Selling Partner Support</p>
         </div>
+        <p>
+          I helped Amazon sellers troubleshoot account and product listing
+          issues in Seller Central. I followed case procedures and documented
+          what I checked, what changed and how each issue was resolved.
+        </p>
       </article>
     </section>
   );

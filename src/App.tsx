@@ -1,9 +1,9 @@
-import { Code2, Mail, Network } from "lucide-react";
+import { useEffect } from "react";
+import { useMotion } from "./components/useMotion";
 import { About } from "./components/About";
 import { Certifications } from "./components/Certifications";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
-import { ExperienceEducation } from "./components/ExperienceEducation";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { ProjectShowcase } from "./components/ProjectShowcase";
@@ -14,28 +14,16 @@ import { projects, skillGroups } from "./data/projects";
 
 const contactLinks = [
   {
-    label: "Email",
-    value: "camara.sean13@gmail.com",
-    href: "mailto:camara.sean13@gmail.com",
-    icon: Mail,
-  },
-  {
     label: "LinkedIn",
-    value: "Sean John Camara",
     href: "https://www.linkedin.com/in/sean-john-camara-ab78a3321/",
-    icon: Network,
   },
   {
     label: "Main GitHub",
-    value: "github.com/sean-camara",
     href: "https://github.com/sean-camara",
-    icon: Code2,
   },
   {
     label: "ApplyPH GitHub",
-    value: "github.com/potatsukki",
     href: "https://github.com/potatsukki",
-    icon: Code2,
   },
 ];
 
@@ -44,6 +32,29 @@ export function App({ path = "/" }: { path?: string }) {
     (entry) => `/work/${entry.visual}` === path.replace(/\/$/, ""),
   );
   const isHome = path === "/";
+  useMotion();
+  useEffect(() => {
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("entered");
+        observer.unobserve(entry.target);
+      }
+    });
+    document
+      .querySelectorAll(
+        ".project-chapter, .skill-row, .section-heading, .about-section, .case-gallery img, .contact-top, .record, .case-story > section",
+      )
+      .forEach((node) => {
+        observer.observe(node);
+      });
+    return () => observer.disconnect();
+  }, []);
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -59,18 +70,14 @@ export function App({ path = "/" }: { path?: string }) {
               <ProfessionalExperience />
               <SkillsMatrix groups={skillGroups} />
               <About />
-              <div className="background-chapter">
-                <ExperienceEducation />
-                <Certifications />
-              </div>
+              <Certifications />
             </>
           ) : project ? (
             <ProjectCaseStudy project={project} projects={projects} />
           ) : (
             <section className="page-shell not-found">
-              <p className="section-kicker">404 / Page not found</p>
-              <h1>Back to the work.</h1>
-              <p>This page isn’t in the portfolio.</p>
+              <p className="mono">Error 404</p>
+              <h1>Page not found.</h1>
               <a className="button-primary" href="/#projects">
                 View selected work ↗
               </a>

@@ -1,6 +1,6 @@
 export const site = {
   origin: "https://seanjohncamara.vercel.app",
-  title: "Sean John Camara | Data Operations, QA & Web Development",
+  title: "Sean John Camara | Full-Stack Web & Android Developer",
   description:
-    "Sean John Camara is available for fully remote, non-voice data operations, software QA, and junior web development roles. Explore his CRM, web, and Android projects.",
+    "Sean John Camara is a full-stack web and Android developer in Quezon City, Philippines. Explore the Reserve Desk real estate CRM and ShelfLife pantry tracker.",
 };

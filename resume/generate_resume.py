@@ -278,16 +278,6 @@ def build() -> None:
                 c.drawString(LEFT + label_w + 4, y, extra_line)
                 y -= 10.8
 
-    # EDUCATION
-    y = section(c, "EDUCATION", y - 2)
-    c.setFillColor(TEXT)
-    c.setFont("Helvetica-Bold", 8.45)
-    c.drawString(LEFT, y, "Bachelor of Science in Computer Science | STI College Fairview")
-    c.drawRightString(RIGHT, y, "Undergraduate, third-year standing")
-    y -= 10.5
-    y = bullet(c, y, "Coursework includes web development, database management, software engineering, systems analysis and design, object-oriented programming, Android development, .NET MAUI, and Unity.")
-    y -= 2
-
     # CERTIFICATIONS
     y = section(c, "CERTIFICATIONS", y - 2)
     certifications = [
@@ -338,9 +328,6 @@ def build_data_qa() -> None:
              "Built a CRM for 300+ property inventory records. Added duplicate checks for repeat Meta Lead Ads imports and automated checks for pricing, offline behavior, and sales workflows. The public case study uses demo data."),
             ("Yhan's Catering Services | Web QA",
              "Used Vitest, React Testing Library, Playwright, and axe to check application behavior, browser workflows, and accessibility."),
-        ]),
-        ("EDUCATION", [
-            ("STI College Fairview", "BS Computer Science undergraduate, third-year standing."),
         ]),
     ]
     for heading, entries in sections:

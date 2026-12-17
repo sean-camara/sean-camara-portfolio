@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import type { LucideIcon } from "lucide-react";
+import { Resumes } from "./Hero";
 
 type ContactLink = {
   label: string;
-  value: string;
   href: string;
-  icon: LucideIcon;
 };
 
 export function Contact({ contactLinks }: { contactLinks: ContactLink[] }) {
@@ -40,29 +38,29 @@ export function Contact({ contactLinks }: { contactLinks: ContactLink[] }) {
     <section className="contact-section" id="contact">
       <div className="page-shell">
         <div className="contact-top">
-          <p className="section-kicker">Contact</p>
+          <h2>
+            Get in <em>touch</em>
+          </h2>
           <p>
-            Hiring for remote data operations, QA, or junior development?
+            Available immediately for fully remote, non-voice roles in junior
+            development, QA, CRM or data operations.
           </p>
         </div>
-        <a className="closing-signature" href="mailto:camara.sean13@gmail.com">
-          <h2>
-            Email <span>Sean</span>
-          </h2>
-          <span className="closing-arrow" aria-hidden="true">
-            ↗
-          </span>
-        </a>
         <div className="contact-bottom">
           <div className="email-group">
-            <a className="contact-email" href="mailto:camara.sean13@gmail.com">
+            <a
+              className="contact-email"
+              aria-label="Email Sean at camara.sean13@gmail.com"
+              href="mailto:camara.sean13@gmail.com"
+            >
               camara.sean13@gmail.com
             </a>
             <button
               className="copy-email"
               type="button"
               onClick={copyEmail}
-              disabled={!interactive || copying}
+              hidden={!interactive}
+              disabled={copying}
             >
               {copying
                 ? "Copying…"
@@ -74,19 +72,18 @@ export function Contact({ contactLinks }: { contactLinks: ContactLink[] }) {
               {status}
             </p>
           </div>
+          <Resumes />
           <div className="contact-links">
-            {contactLinks
-              .filter((link) => link.label !== "Email")
-              .map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {link.label} <span aria-hidden="true">↗</span>
-                </a>
-              ))}
+            {contactLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
           </div>
         </div>
       </div>

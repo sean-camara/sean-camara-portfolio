@@ -40,7 +40,8 @@ export type Project = {
 export type SkillGroup = {
   label: string;
   skills: string[];
-  evidence: { title: string; href: string; description: string };
+  evidence: { description: string } & ({ title: string; href: string } | { title?: never; href?: never });
+  related?: { title: string; href: string };
 };
 
 const projectInventory: Project[] = [
@@ -109,7 +110,7 @@ const projectInventory: Project[] = [
     status: "Portfolio walkthrough",
     context: "Independent project for my real estate sales workflow at Primehomes",
     role: "Designer and full-stack developer",
-    summary: "I built Reserve Desk to track 300+ property inventory records. It helps verify unit availability and prevent duplicate lead imports. I added automated checks for pricing and sales workflows.",
+    summary: "I built a property catalog for buyers and a CRM for my own sales work. I could check availability across 300+ inventory records, prepare an estimate and schedule a follow-up in one place.",
     description: "Reserve Desk is a CRM built to manage 300+ property inventory records, check unit availability, and keep lead records organized. The companion website lets buyers browse condominiums and request a viewing. The walkthrough uses demo data.",
     tech: ["React", "TypeScript", "Supabase", "Cloudflare Workers", "Meta Lead Ads"],
     highlights: [
@@ -166,9 +167,9 @@ const projectInventory: Project[] = [
     title: "Aghimuan Creatives",
     type: "Immersive creative portfolio",
     status: "Live",
-    context: "Creative portfolio for artist",
+    context: "Portfolio for a photographer and filmmaker",
     role: "Website designer and developer",
-    summary: "An immersive creative portfolio transforming visual work into an experience.",
+    summary: "A collection of photography and film work, with category filters, swipeable galleries and video reels.",
     description: "An editorial-style creative portfolio where photography, video, motion, layout, and storytelling work together as a visual creative space.",
     tech: ["React", "TypeScript", "Vite", "React Router", "Tailwind CSS", "Lucide React", "WebP", "MP4"],
     highlights: [
@@ -209,7 +210,7 @@ const projectInventory: Project[] = [
     status: "Deployed on Vercel",
     context: "Professional experience — paid freelance project",
     role: "Frontend Developer and Web Designer",
-    summary: "A polished online presence for a real catering business serving Quezon City and nearby Metro Manila areas.",
+    summary: "For a paid freelance project in Quezon City, I brought menus, packages and past events together so customers could compare options before asking for a quote.",
     description:
       "A responsive marketing website that brings catering packages, menus, past events, booking details, and customer inquiries into one clear experience.",
     tech: ["React 19", "TypeScript", "Tailwind CSS 4", "React Router DOM 7", "Vite 8", "Vitest", "React Testing Library", "Playwright", "Axe", "jsdom"],
@@ -239,7 +240,7 @@ const projectInventory: Project[] = [
       testing: "Vitest, React Testing Library, jsdom, Playwright, and Axe cover unit, component, end-to-end, and accessibility behavior.",
       deployment: "Deployed to Vercel through a GitHub-based production workflow.",
       lessons: ["A service-business website needs clear boundaries between discovery and booking", "Centralized content reduces repetitive questions before inquiries", "Accessibility, SEO, and responsive behavior are core parts of a professional marketing site"],
-      limitation: "The website is informational rather than an ordering platform; quotations, availability, final pricing, bookings, and payments are handled directly by the business.",
+      limitation: "Customers can compare packages online. The business handles quotes, availability, bookings and payments directly.",
     },
   },
   {
@@ -274,19 +275,20 @@ const projectInventory: Project[] = [
       architecture: "A React and TypeScript frontend consumes an Express REST API backed by MongoDB. Firebase supports authentication-related services, while Socket.IO, document handling, and PayMongo integrations support live updates, files, and payments. Docker, Nginx, and blue-green deployment scripts support the hosted environment.",
       challenges: ["Modeling status transitions across appointments, projects, fabrication, and delivery", "Keeping customer, staff, and administrator access rules consistent", "Coordinating payment, file, notification, and real-time workflows"],
       decisions: ["Used role-specific dashboards instead of exposing one shared administrative interface", "Centralized workflow rules and validation in backend services", "Added state-machine, authorization, validation, and service tests around high-risk transitions"],
-      testing: "Frontend Vitest tests cover authentication routing, project access, report and engineer workflows, configuration safety, and contrast regressions. Backend Vitest suites cover authentication policies, validation, state transitions, payments, refunds, fabrication, and other services; smoke-test scripts exercise API and pipeline flows. Run `npm run test` in each repository and the documented smoke commands when test data is available. Full browser coverage and live-provider sandbox checks remain areas for further testing.",
-      deployment: "The React frontend and Express API are deployed with Docker/Nginx operations documented in the repositories; a public demo is available.",
+      testing: "I used Vitest to check routing, project access, reports and contrast. Backend tests cover permissions, status changes, payments, refunds and fabrication. Smoke tests exercise the API and pipeline. Browser coverage and live-provider sandbox testing are still limited.",
+      deployment: "The React frontend and Express API are deployed with Docker/Nginx operations documented in the repositories. A public demo is available.",
       lessons: ["Business workflows need explicit state and permission rules before UI implementation", "Service-level validation is essential when several roles can affect one project", "Deployment and rollback procedures should be treated as part of the application"],
-      limitation: "This is an academic capstone based on a real business workflow; no claim is made that the business currently uses it.",
+      limitation: "I modeled this academic capstone on a real business workflow. Use by the business has not been verified.",
     },
   },
   {
     title: "AcademiaZen",
     type: "Student productivity PWA",
-    status: "Live demo available",
+    status: "Source available",
+    unavailableDemo: "The public demo is currently unavailable.",
     context: "Personal project",
     role: "Independent full-stack developer",
-    summary: "A calm, responsive workspace unifying study planning and learning tools.",
+    summary: "Students can schedule a study session, open course materials and review flashcards alongside their deadlines.",
     description:
       "A responsive student workspace for subjects, tasks, study sessions, calendars, files, notifications, and AI-assisted learning tools, designed to work well across mobile and desktop.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "PWA", "Vitest", "Playwright"],
@@ -299,7 +301,6 @@ const projectInventory: Project[] = [
     links: [
       { label: "Frontend Repository", url: "https://github.com/sean-camara/AcademiaZen", kind: "repository" },
       { label: "Backend Repository", url: "https://github.com/sean-camara/AcademiaZen_Backend", kind: "repository" },
-      { label: "Live Demo", url: "https://www.academiazen.app", kind: "demo" },
     ],
     imageUrl: "/assets/academiazen-showcase.webp",
     visual: "academia",
@@ -312,8 +313,8 @@ const projectInventory: Project[] = [
       architecture: "A React, TypeScript, Vite, and Tailwind CSS PWA communicates with a separate Node.js REST API. Firebase handles identity, MongoDB stores application state, Cloudflare R2 stores PDFs, and external adapters isolate push notifications, AI, and PayMongo billing. Docker and Nginx support production deployment.",
       challenges: ["Synchronizing student state across authenticated sessions and reconnects", "Keeping PDF, notification, and study workflows usable on small screens", "Separating external services from core application behavior"],
       decisions: ["Kept frontend and backend deployable as separate applications", "Used typed API boundaries and dedicated adapters for storage, identity, AI, billing, and push services", "Designed related study tools as focused views inside one persistent workspace"],
-      testing: "Frontend Vitest tests cover API helpers, navigation, calendar, library, empty states, and error boundaries; Playwright covers the public browser experience. Backend Vitest suites cover authentication, environment validation, billing, quotas, state revisions, and account deletion. Run `npm run test:run` in each repository and `npm run test:e2e` in the frontend. Coverage commands exist, but no coverage percentage is claimed; authenticated cross-service browser flows remain an area for expansion.",
-      deployment: "The frontend and backend are deployed with Docker and production operations documented; a public demo is available.",
+      testing: "Vitest checks the calendar, library, navigation, empty states and API errors. Backend tests cover authentication, billing, quotas, state revisions and account deletion. Playwright checks the public site. Signed-in flows across services still need more coverage.",
+      deployment: "The frontend and API have separate deployment configurations. The repositories document Docker setup and production operations.",
       lessons: ["Offline and reconnect behavior must be designed alongside normal online flows", "External services are easier to test when isolated behind adapters", "A productivity interface benefits from clear task boundaries instead of one overloaded dashboard"],
     },
   },
@@ -323,7 +324,7 @@ const projectInventory: Project[] = [
     status: "In active development",
     context: "Personal project",
     role: "Independent developer",
-    summary: "Guided, evidence-aware application workflows for Filipino job seekers.",
+    summary: "Filipino job seekers can compare a résumé with a job listing, review suggested edits and track each application.",
     description:
       "A mobile-first job application assistant for Filipino job seekers, combining guided resume workflows, evidence-linked job matching, application packages, and tracking in a privacy-aware PWA.",
     tech: ["Next.js", "React", "TypeScript", "Supabase", "PWA", "Vitest", "Playwright"],
@@ -347,11 +348,11 @@ const projectInventory: Project[] = [
     caseStudy: {
       problem: "Job seekers need to compare their real experience with a vacancy and prepare tailored documents without introducing unsupported claims or exposing private resume data.",
       solution: "ApplyPH guides applicants through resume intake, evidence-linked matching, follow-up questions, application-package generation, review, download, and tracking while requiring confirmation for factual changes.",
-      architecture: "A Next.js and TypeScript PWA uses server-rendered routes and protected server APIs. Supabase provides authentication, PostgreSQL persistence, row-level ownership controls, and private file storage. Provider adapters support mock and planned live AI/payment modes; Docker and Node deployment files target a DigitalOcean VPS.",
+      architecture: "A Next.js and TypeScript PWA uses server-rendered routes and protected server APIs. Supabase provides authentication, PostgreSQL persistence, row-level ownership controls, and private file storage. Provider adapters support mock and planned live AI/payment modes. Docker and Node deployment files target a DigitalOcean VPS.",
       challenges: ["Keeping generated claims traceable to applicant-confirmed evidence", "Protecting private documents and owner-scoped records", "Preserving progress across multi-step AI, payment, and document workflows"],
       decisions: ["Made evidence atoms and explicit confirmation the source of truth for generated facts", "Revalidated sessions and roles on the server instead of relying on hidden frontend controls", "Used deterministic mock providers so core workflows remain testable without paid credentials"],
-      testing: "Vitest covers validation, authentication policy, environment safety, downloads, PDF generation, application services, and other domain behavior. Playwright covers public pages, authentication, profile, matching, packages, downloads, payments, tracking, admin operations, security headers, and responsive layouts. Run `npm test` and `npm run test:browser`. Runtime Supabase RLS and Storage tests still need a working local Supabase environment; no coverage percentage is claimed.",
-      deployment: "Next.js Node and Docker deployment path configured; public launch pending.",
+      testing: "Vitest covers validation, authentication policy, environment safety, downloads, PDF generation, application services, and other domain behavior. Playwright covers public pages, authentication, profile, matching, packages, downloads, payments, tracking, admin operations, security headers, and responsive layouts. I still need to verify storage and row-level access rules in a running Supabase environment.",
+      deployment: "I configured deployment with Node.js and Docker. A public launch is pending.",
       lessons: ["AI output should be treated as untrusted input and validated against confirmed facts", "Authorization must be enforced at every server and database boundary", "Idempotent workflow steps make retries safer for document and payment operations"],
       limitation: "The product is still in active development, so no public demo is linked yet.",
     },
@@ -362,7 +363,7 @@ const projectInventory: Project[] = [
     status: "Android project",
     context: "Personal project",
     role: "Independent Android developer",
-    summary: "Local-first pantry tracking with expiry, barcode, and receipt workflows.",
+    summary: "I built an Android app that scans barcodes and receipts, stores groceries on the phone and reminds people when food is about to expire.",
     description:
       "A native Android app for households that combines local pantry inventory, expiration tracking, barcode and receipt scanning, shopping lists, and AI-assisted recipe ideas.",
     tech: ["Kotlin", "Jetpack Compose", "Room", "ML Kit", "Firebase"],
@@ -386,7 +387,7 @@ const projectInventory: Project[] = [
       architecture: "A Kotlin and Jetpack Compose Android client uses Room for local inventory persistence. ML Kit supports barcode and receipt scanning, Firebase provides cloud services and security rules, and a Cloudflare Worker proxies AI requests so provider credentials are not embedded in the app.",
       challenges: ["Keeping core pantry data useful without a network connection", "Turning imperfect barcode and receipt input into editable inventory records", "Calling AI features without shipping private service credentials in the APK"],
       decisions: ["Used Room as the local source for essential pantry data", "Kept scan results reviewable before saving", "Routed AI requests through a Worker instead of calling the provider directly from Android"],
-      testing: "Kotlin unit tests cover pantry-item saving and DAO isolation, Firebase emulator tests validate Firestore rules, and Node tests cover Worker validation. An Android instrumentation test scaffold is present. Run `gradlew test`, `npm test` in `firebase-tests`, and `npm test` in `worker`; broader Compose UI, scanner-device, and end-to-end tests remain to be added.",
+      testing: "Kotlin unit tests cover pantry-item saving and DAO isolation, Firebase emulator tests validate Firestore rules, and Node tests cover Worker validation. An Android instrumentation test scaffold is present. I still need broader coverage for Compose screens, scanning on physical devices and end-to-end flows.",
       deployment: "No public store release or downloadable build is linked.",
       lessons: ["Local-first storage keeps everyday utilities resilient", "Scanner results need correction paths because recognition is imperfect", "Mobile secrets belong behind a server-side proxy"],
       limitation: "No public Google Play listing or downloadable build is linked.",
@@ -398,7 +399,7 @@ const projectInventory: Project[] = [
     status: "Live demo available",
     context: "Personal project",
     role: "Independent full-stack developer",
-    summary: "A responsive dashboard for everyday money tracking and financial goals.",
+    summary: "A finance dashboard for tracking income, expenses and savings goals across personal and shared accounts.",
     description:
       "A responsive personal-finance dashboard for individuals and shared-account members managing income, expenses, subscriptions, financial goals, and API-backed account workflows.",
     tech: ["React", "TypeScript", "REST APIs", "MongoDB", "Express"],
@@ -424,14 +425,14 @@ const projectInventory: Project[] = [
       challenges: ["Presenting several financial data types clearly on mobile screens", "Enforcing access to shared-account records", "Keeping dashboard data synchronized with API-backed changes"],
       decisions: ["Used summary-first dashboard views before transaction-level detail", "Kept frontend and backend concerns in separate repositories", "Applied backend middleware to authentication and joint-account access rules"],
       testing: "The deployed frontend and backend repositories do not currently expose automated test scripts. Available validation is linting and production build for the frontend plus TypeScript build for the backend. Unit tests for financial calculations and access rules, API integration tests, and end-to-end transaction flows remain priorities.",
-      deployment: "The frontend is live on Vercel; backend setup and production build commands are documented separately.",
+      deployment: "The frontend is live on Vercel. Backend setup and production build commands are documented separately.",
       lessons: ["Financial dashboards need clear information hierarchy before added visual detail", "Shared accounts require explicit authorization checks on every record", "Testability should be planned early around calculations and ownership rules"],
-      limitation: "The frontend repository is private; automated tests and detailed production operations are not yet documented in the public backend repository.",
+      limitation: "The frontend repository is private. Automated tests and detailed production operations are not yet documented in the public backend repository.",
     },
   },
 ];
 
-const projectOrder: ProjectKind[] = ["reserve", "aghimuan", "yhans", "rmv", "viora", "academia", "flowmoney", "shelflife", "applyph"];
+const projectOrder: ProjectKind[] = ["reserve", "yhans", "shelflife", "aghimuan", "rmv", "viora", "academia", "flowmoney", "applyph"];
 export const projects = [...projectInventory].sort((a, b) => projectOrder.indexOf(a.visual) - projectOrder.indexOf(b.visual));
 
 export const featuredProjectKinds: ProjectKind[] = ["reserve", "yhans", "shelflife"];
@@ -461,7 +462,15 @@ export const skillGroups: SkillGroup[] = [
     evidence: {
       title: "ShelfLife",
       href: "/work/shelflife/",
-      description: "Built an Android pantry tracker with local storage, barcode scanning, and expiry reminders.",
+      description: "Connected a React dashboard to an Express API for a fabrication capstone. Built a separate Android pantry tracker with local storage and barcode scanning.",
+    },
+    related: { title: "RMV capstone", href: "/work/rmv/#implementation" },
+  },
+  {
+    label: "AI Tools",
+    skills: ["ChatGPT Codex", "Claude Code", "Antigravity", "DeepSeek"],
+    evidence: {
+      description: "I use AI coding assistants to explore implementation ideas, debug code, and draft tests.",
     },
   },
 ];

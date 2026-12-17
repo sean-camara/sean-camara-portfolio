@@ -52,6 +52,28 @@ for (const page of [
     /(<meta property="og:url" content=")[^"]*(")/,
     (_, start, end) => start + origin + page.path + end,
   );
+  if (page.path !== "/") {
+    html = html.replace(/^[ \t]*<meta name="google-site-verification"[^>]*>\r?\n/m, "");
+    const breadcrumbs = page.projectName
+      ? {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Portfolio", item: origin + "/" },
+            { "@type": "ListItem", position: 2, name: page.projectName, item: origin + page.path },
+          ],
+        }
+      : null;
+    html = html.replace(
+      /<script type="application\/ld\+json" id="profile-schema">[\s\S]*?<\/script>/,
+      () =>
+        breadcrumbs
+          ? '<script type="application/ld+json">' +
+            JSON.stringify(breadcrumbs).replaceAll("<", "\\u003c") +
+            "</script>"
+          : "",
+    );
+  }
   if (page.path === "/404")
     html = html.replace('content="index, follow"', 'content="noindex, follow"');
   const directory =

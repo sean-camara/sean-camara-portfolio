@@ -8,7 +8,6 @@ const hero = readFileSync(resolve(root, "src/components/Hero.tsx"), "utf8");
 const contact = readFileSync(resolve(root, "src/components/Contact.tsx"), "utf8");
 const showcase = readFileSync(resolve(root, "src/components/ProjectShowcase.tsx"), "utf8");
 const caseStudy = readFileSync(resolve(root, "src/components/ProjectCaseStudy.tsx"), "utf8");
-const experience = readFileSync(resolve(root, "src/components/ExperienceEducation.tsx"), "utf8");
 const professionalExperience = readFileSync(resolve(root, "src/components/ProfessionalExperience.tsx"), "utf8");
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const files = [app, projects, hero, contact, showcase, html];
@@ -25,7 +24,7 @@ const checks = [
   [contact.includes("mailto:camara.sean13@gmail.com"), "Public email contact"],
   [showcase.includes('/work/${project.visual}/') && caseStudy.includes("Return to work"), "Shareable case-study navigation"],
   [["problem", "approach", "implementation", "delivery"].every((id) => caseStudy.includes(`id="${id}"`)), "Complete case-study sections"],
-  [professionalExperience.includes("Executive Property Specialist") && professionalExperience.includes("Seller Central") && experience.includes("Third-year standing") && experience.includes("Undergraduate"), "Employment and education copy"],
+  [professionalExperience.includes("Executive Property Specialist") && professionalExperience.includes("Seller Central"), "Employment copy"],
   [["Data & CRM", "Testing", "Development"].every((label) => projects.includes(`label: "${label}"`)), "Requested capability groups"],
   [html.includes('content="https://seanjohncamara.vercel.app/og.png"') && html.includes('property="og:image:width" content="1200"') && html.includes('property="og:image:height" content="630"'), "Social image metadata"],
   [html.includes('"@type": "Person"') && html.includes('"email":"mailto:camara.sean13@gmail.com"'), "Person structured data"],
